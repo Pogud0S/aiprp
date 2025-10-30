@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Словарь переводов</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script>
+        // Функция для получения параметров из URL
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+        
+        // Заполняем форму при загрузке страницы
+        window.onload = function() {
+            const translation = getUrlParameter('translation');
+            const word = getUrlParameter('word');
+            const lang0 = getUrlParameter('lang0');
+            const lang1 = getUrlParameter('lang1');
+            
+            if (translation) {
+                document.getElementsByName('trans')[0].value = translation;
+            }
+            if (word) {
+                document.getElementsByName('txt')[0].value = word;
+            }
+            if (lang0) {
+                document.getElementById('lang0').value = lang0;
+            }
+            if (lang1) {
+                document.getElementById('lang1').value = lang1;
+            }
+        }
+    </script>
+</head>
+<body bgcolor="#aaccff">
+    <Font color="green" size="10">
+        Форма для работы со словарем
+    </Font>
+    <br>
+    <br>
+    <form name="frm" method="Get" action="MyServ">
+       
+        <Font color="blue" size="6"> Введите слово:</Font>
+        <Input type="Text" name="txt" value=""/>
+        <br>
+        <br>
+        
+        <div class="form-group">
+            <label for="lang0">Выберите язык с которого переводите:</label>
+            <select id="lang0" name="lang0">
+                <option value="english_word">Английский</option>
+                <option value="russian_word">Русский</option>
+            </select>
+        </div>  
+        
+        <div class="form-group">
+            <label for="lang1">Выберите язык на который переводите:</label>
+            <select id="lang1" name="lang1">
+                <option value="english_word">Английский</option>
+                <option value="russian_word">Русский</option>
+            </select>
+        </div>
+        
+        <Font color="blue" size="6">Перевод: </Font>
+        <input type="text" name="trans" value="" readonly/><br>
+        
+        <h4>Кликни здесь для получения перевода:
+            <Input type="submit" value="Перевести"/>
+        </h4>
+    </form>
+</body>
+</html>
